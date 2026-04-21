@@ -1,0 +1,47 @@
+package com.crud.basic.dto;
+
+import java.time.LocalDateTime;
+
+public class ScheduleCreateRequestDto{
+
+    private String title;
+    private String content;
+    private String author;
+    private String password;
+    private LocalDateTime createdAt;
+    private LocalDateTime updateAt;
+
+    public ScheduleCreateRequestDto(String title, String content, String author, String password, LocalDateTime createdAt, LocalDateTime updateAt){
+        this.title = title;
+        this.content = content;
+        this.author = author;
+        this.password = password;
+        this.createdAt = createdAt;
+        this.updateAt = updateAt;
+
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public LocalDateTime getUpdateAt() {
+        return updateAt;
+    }
+}
