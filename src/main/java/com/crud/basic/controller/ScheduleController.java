@@ -3,6 +3,8 @@ package com.crud.basic.controller;
 import java.util.List;
 import com.crud.basic.dto.ScheduleCreateRequestDto;
 import com.crud.basic.dto.ScheduleCreateResponseDto;
+import com.crud.basic.dto.ScheduleGetResponseDto;
+import com.crud.basic.dto.ScheduleUpdateResponseDto;
 import com.crud.basic.repository.ScheduleRepository;
 import com.crud.basic.service.ScheduleService;
 import org.springframework.web.bind.annotation.*;
@@ -32,22 +34,40 @@ public class ScheduleController {
 
     //전체 조회
     @GetMapping
-    public List<ScheduleCreateResponseDto> getAllScheduleAPI() {
+    public List<ScheduleGetResponseDto> getAllScheduleAPI() {
         System.out.println("ScheduleController.getAllScheduleAPI()");
 
-       List<ScheduleCreateResponseDto> responseDto = scheduleService.findAll();
+       List<ScheduleGetResponseDto> responseDto = scheduleService.findAll();
         return responseDto;
 
     }
 
     // 단건 조회
     @GetMapping("/{id}")
-    public ScheduleCreateResponseDto getScheduleAPI(@PathVariable Long id) {
+    public ScheduleGetResponseDto getScheduleAPI(@PathVariable Long id) {
         System.out.println("ScheduleController.getScheduleAPI()");
 
-        ScheduleCreateResponseDto responseDto = scheduleService.findById(id);
+        ScheduleGetResponseDto responseDto = scheduleService.findById(id);
 
         return responseDto;
+
+    }
+
+    @PatchMapping("/{id}")
+    public ScheduleUpdateResponseDto updateScheduleAPI(@PathVariable Long id,
+                                                       @RequestBody ScheduleUpdateResponseDto requestDto) {
+        System.out.println("ScheduleController.updateScheduleAPI()");
+
+        ScheduleUpdateResponseDto responseDto = scheduleService.updateSchedule(id, requestDto);
+
+        return responseDto;
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteScheduleAPI(@PathVariable Long id) {
+        System.out.println("ScheduleController.deleteScheduleAPI()");
+
+        scheduleService.deleteSchedule(id);
 
     }
 }

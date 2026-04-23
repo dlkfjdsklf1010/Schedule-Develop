@@ -9,15 +9,15 @@ public class ScheduleCreateRequestDto{
     private String author;
     private String password;
     private LocalDateTime createdAt;
-    private LocalDateTime updateAt;
+    private LocalDateTime updatedAt;
 
-    public ScheduleCreateRequestDto(String title, String content, String author, String password, LocalDateTime createdAt, LocalDateTime updateAt){
+    public ScheduleCreateRequestDto(String title, String content, String author, String password, LocalDateTime createdAt, LocalDateTime updatedAt){
         this.title = title;
         this.content = content;
         this.author = author;
         this.password = password;
         this.createdAt = createdAt;
-        this.updateAt = updateAt;
+        this.updatedAt = updatedAt;
 
     }
 
@@ -41,7 +41,7 @@ public class ScheduleCreateRequestDto{
         return createdAt;
     }
 
-    public LocalDateTime getUpdateAt() {
-        return updateAt;
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
     }
 }
